@@ -1,0 +1,431 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+html{
+    scroll-behavior: smooth;
+}
+:root{
+    --primaria:#4f46e5;
+    --secundaria:#7c3aed;
+    --escuro:#0f172a;
+    --maisEscuro:#0a0f1c;
+    --claro:#e2e8f0;
+    --vidro:rgba(255,255,255,0.1);
+}
+
+
+
+
+
+/*È DO AQUELES SABES*/
+:root{
+    --color-primary:#6f6af8;
+    --color-primary-light:hsl(242, 91%, 69%, 18%);
+    --color-primary-varint:#5854c7;
+    --colr-red:#da0f3f;
+    --color-red-light:hsl(346, 87%, 46%, 15%);
+    --color-green:#00c476;
+    --color-green-light:hsl(156, 100%, 38%, 15%);
+    --color-gray-900:#1e1e66;
+    --color-gray-700:#2d2b7c;
+    --color-gray-300:rgba(242, 242, 254, 0.3);
+    --color-gray-200:rgba(242, 242, 254, 0.7);
+    --color-white:#f2f2fe;
+    --color-bg:#0f0f3e;
+
+    --transition: all 300ms ease;
+
+    --container-width-lg:74%;
+    --container-width-md:88%;
+    --from-width:40%;
+
+    --card-border-radius-1: 0.3rem;
+    --card-border-radius-2: 0.5rem;
+    --card-border-radius-3:0.8rem;
+    --card-border-radius-4: 2rem;
+    --card-border-radius-5: 5rem;
+
+} /*È DO AQUELES SABES*/
+
+
+
+
+body{
+    background-color: var(--escuro);
+    color: var(--claro);
+}
+
+
+.navegacao{
+    position: fixed;
+    top: 0;
+    background: rgba(15,23,42,0.8);
+    width: 100%;
+    z-index: 100;
+    padding: 1.5rem;
+}
+header.logo img {
+    height: 40px;
+    width: auto;
+}
+
+.menu{
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    gap: 3rem;
+}
+
+.menu-link{
+    text-decoration: none;
+    color: var(--claro);
+    font-weight: 500;
+    position: relative;
+    padding: 0.5rem 0;
+}
+
+.menu-link::after{
+    content: '';
+    height: 2px;
+    width: 0;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    background: linear-gradient(90deg, var(--primaria), var(--secundaria));
+    transition: width 0.5s ease;
+}
+
+.menu-link:hover::after{
+    width: 100%;
+}
+
+.cabecalho{
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.foto-perfil{ 
+    width: 200px;
+    height: auto;
+    object-fit: cover;
+    margin-top: 50px;
+    box-shadow: 0 0 20px rgba(79, 70, 299, 0.3);
+    border-radius: 80px;
+    border: 10px solid var(--vidro);
+    animation: flutuar 3s ease-in-out infinite;
+}
+
+h1{
+    font-size: 3.5rem;
+    color: var(--secundaria);
+    font-weight: bold;
+    margin: 15px;
+}
+
+.cabecalho-sub-titulo{
+    font-size: 2rem;
+    color: var(--claro);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 6rem 2rem;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    backdrop-filter: blur(5px);
+    border: 1px solid var(--vidro);
+    padding: 2rem;
+    margin-bottom: 2rem;
+}
+
+.titulo-secao {
+    font-size: 2.5rem;
+    color: var(--claro);
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.formulario {
+    max-width: 600px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(5px);
+    padding: 2rem;
+    border: 1px solid var(--vidro);
+    border-radius: 16px;
+}
+
+.campo-form {
+    width: 100%;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    color: var(--claro);
+    border: 1px solid var(--vidro);
+    outline: none;
+    margin-bottom: 1.5rem;
+}
+
+.campo-form:focus {
+    border-color: var(--secundaria);
+    box-shadow: 0 0 10px rgba(79, 70, 299, 0.3);
+}
+
+.botao {
+    color: var(--claro);
+    background: linear-gradient(45deg, var(--primaria), var(--secundaria));
+    padding: 1rem 2rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    width: 100%;
+    transition: all 0.5s ease;
+}
+
+.botao:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 10px rgba(79, 70, 299, 0.3);
+}
+
+.particulas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    opacity: 0.5;
+    background:
+    radial-gradient(circle at 10% 20%, var(--primaria) 0%, transparent 20%),
+    radial-gradient(circle at 90% 80%, var(--secundaria) 0%, transparent 20%),
+    var(--maisEscuro);
+}
+
+.mensagem {
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.sucesso {
+    background-color: rgba(0, 255, 0, 0.1);
+    border: 1px solid rgba(0, 255, 0, 0.3);
+}
+
+.erro {
+    background-color: rgba(255, 0, 0, 0.1);
+    border: 1px solid rgba(255, 0, 0, 0.3);
+}
+
+.perfil-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.perfil-dados {
+    width: 100%;
+    margin-top: 2rem;
+}
+
+.perfil-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--vidro);
+}
+
+.perfil-label {
+    font-weight: bold;
+    color: var(--secundaria);
+}
+
+@keyframes flutuar {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+@media (max-width: 768px) {
+    .menu {
+        flex-direction: column;
+        gap: 1rem;
+        align-items: center;
+    }
+    
+    h1 {
+        font-size: 2.5rem;
+    }
+    
+    .cabecalho-sub-titulo {
+        font-size: 1.5rem;
+    }
+}
+
+
+
+
+
+/*Projetos*/
+
+.Projetos{
+    padding: 5rem 2rem;
+
+}
+
+.Projetos-caixa{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px,1fr)); /*orginar bem a igm*/
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+
+}
+
+.Projetos-card{
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    backdrop-filter: blur(5px);
+    border: 1px solid var(--vidro);
+    overflow: hidden;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.Projetos-titulo{
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 50px;
+}
+
+.Projetos-card:hover{
+    box-shadow: 0 10px 20px rgb(79, 70, 255,0.2);
+    transform: translateY(-100px) scale(0.7); /*movimento da img*/
+}
+
+.Projetos-imagem{
+    height: 377px;
+    width: 100%;
+    object-fit: cover;
+}
+
+.caixa-textos-projeto{
+    padding: 1.5rem;
+}
+
+.paragrafo-projetos{
+    color: rgba(266, 232, 240, 0.8);
+    line-height: 1.25rem;
+}
+
+.info-projetos{
+    margin-bottom: 5px;
+
+
+}
+
+
+
+
+
+/*================================ essa aqui para tudo em abaixo são nova, acabei de faz e ficou tudo na confusão /È DO AQUELES SABES 1 do botão wild life=================================*/
+
+/*.category_button{
+    background: var(--color-primary-light);
+    color: var(--color-primary);
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    border-radius: var(--card-border-radius-2);
+    font-weight: 600;
+    font-size: 0.8rem;
+    text-align: center;
+}
+
+.category_button:hover{
+    color: var(--color-white);
+
+}
+
+/*================================È DO AQUELES SABES 1 da primeira foto/postagem geral =================================*/
+
+/*.post_thumbnail{
+    border-radius: var(--card-border-radius-5) 0;
+    border: 1rem solid var(--color-gray-900);
+    overflow: hidden;
+    margin-bottom: 1.6rem;
+}
+
+.post:hover .post_thumbnail img{
+    filter: saturate(0);
+    transition: filter 500ms ease;
+}
+
+.post_author{
+    display: flex;
+    gap: 1rem;
+    margin-top: 1.2rem;
+}
+
+.post_author-avatar img{
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: var(--card-border-radius-3);
+    overflow: hidden;
+
+}
+
+/*================================È DO AQUELES SABES 1 da primeira foto/ FEATUERD=================================*/
+/*.post_thumbnail img{
+    width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background-color: #000;
+}
+.featured{
+    margin: 8rem 0;
+}
+
+}
+.featured_container{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap:2rem
+}
+
+.featured .post_thumbnail{
+    height: fit-content;
+}
+/*================================ /È DO AQUELES SABES 2 todas foto/ posts =================================*/
+/*.posts_container{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: rem;  /* diminui espaço */
+}
+
+/*.posts_container img{
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+    border-radius: 10px;
+}
+
+
+
+
+

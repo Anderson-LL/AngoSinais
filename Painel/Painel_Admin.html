@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-Ao">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Admin - Monitor de Intérpretes</title>
+    <link rel="stylesheet" href="Estilo.css">
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Painel Administrativo</h1>
+            <p>Monitoramento de Cadastros e Chamadas em Tempo Real</p>
+        </header>
+
+        <div class="dashboard">
+            <div class="card">
+                <h2>Notificações Recentes</h2>
+                <ul id="notificationList" class="notification-list">
+                    <!-- Notificações aparecerão aqui -->
+                    <li class="notification-item">Aguardando novas atividades...</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Simulador para teste -->
+        <div class="simulator">
+            <h3>Simulador de Usuário (Para Teste)</h3>
+            <div id="registrationForm">
+                <input type="text" id="userName" placeholder="Nome do Usuário">
+                <input type="email" id="userEmail" placeholder="E-mail">
+                <button class="btn btn-primary" onclick="simulateRegistration()">Cadastrar Usuário</button>
+            </div>
+            
+            <div id="callForm" style="display:none; margin-top: 20px;">
+                <p>Usuário logado: <strong id="loggedUser"></strong></p>
+                <select id="interpreterType">
+                    <option value="1">1 - Hospital</option>
+                    <option value="2">2 - Curso</option>
+                    <option value="3">3 - Escola</option>
+                    <option value="4">4 - Trabalho</option>
+                    <option value="5">5 - Polícia</option>
+                    <option value="6">6 - Importante</option>
+                </select>
+                <button class="btn btn-success" onclick="simulateCall()">Ligar Intérprete</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>
